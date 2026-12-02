@@ -167,9 +167,127 @@ saveBtn.addEventListener("click", async () => {
     if (!res.ok) throw new Error(data.error || "Save failed");
     saveMsg.className = "ok";
     saveMsg.textContent = "Saved " + data.count + " parts. Ready for test photos.";
+    unlockChecking(canvas.width, canvas.height);
   } catch (err) {
     saveMsg.className = "err";
     saveMsg.textContent = err.message;
   }
   saveBtn.disabled = parts.length === 0;
 });
+
+// ================= Step 2: check test photos =================
+const lockMsg = document.getElementById("lockMsg");
+const checkArea = document.getElementById("checkArea");
+const testFiles = document.getElementById("testFiles");
+const testDrop = document.getElementById("testDrop");
+const results = document.getElementById("results");
+
+let refW = 0, refH = 0;
+
+function unlockChecking(w, h) {
+  refW = w;
+  refH = h;
+  lockMsg.hidden = true;
+  checkArea.hidden = false;
+  results.innerHTML = "";
+}
+
+testFiles.addEventListener("change", () => runChecks(testFiles.files));
+testDrop.addEventListener("dragover", e => { e.preventDefault(); testDrop.classList.add("over"); });
+testDrop.addEventListener("dragleave", () => testDrop.classList.remove("over"));
+testDrop.addEventListener("drop", e => {
+  e.preventDefault();
+  testDrop.classList.remove("over");
+  runChecks(e.dataTransfer.files);
+});
+
+async function runChecks(fileList) {
+  results.innerHTML = "";
+  const files = Array.from(fileList).filter(f => f.type.startsWith("image/")).slice(0, 3);
+  for (const file of files) {
+    await checkOne(file);
+  }
+  testFiles.value = "";
+}
+
+async function checkOne(file) {
+  const card = document.createElement("div");
+  card.className = "result";
+
+  const title = document.createElement("div");
+  title.className = "name";
+  title.textContent = file.name;
+
+  const banner = document.createElement("div");
+  banner.className = "banner wait";
+  banner.textContent = "Checking...";
+
+  card.append(title, banner);
+  results.appendChild(card);
+
+  try {
+    const form = new FormData();
+    form.append("image", file);
+    const res = await fetch("/api/check", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Check failed");
+
+    if (data.status === "OK") {
+      banner.className = "banner ok";
+      banner.textContent = "OK: all parts present";
+    } else {
+      banner.className = "banner bad";
+      banner.textContent = data.missing.length + " missing";
+    }
+
+    card.appendChild(await drawResult(file, data));
+
+    if (data.missing.length) {
+      const ul = document.createElement("ul");
+      ul.className = "missing-list";
+      data.missing.forEach(m => {
+        const li = document.createElement("li");
+        li.textContent = m.name + " (score " + m.score + ")";
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+  } catch (err) {
+    banner.className = "banner bad";
+    banner.textContent = err.message;
+  }
+}
+
+function drawResult(file, data) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = refW;
+      c.height = refH;
+      const g = c.getContext("2d");
+      g.drawImage(img, 0, 0, refW, refH);
+
+      const lw = Math.max(2, refW / 400);
+      const fs = Math.max(14, refW / 60);
+      g.font = "bold " + fs + "px Segoe UI, sans-serif";
+      g.textBaseline = "bottom";
+
+      data.results.forEach(p => {
+        const bad = p.missing;
+        g.lineWidth = bad ? lw * 2 : lw / 2;
+        g.strokeStyle = bad ? "#dc2626" : "rgba(34,197,94,0.6)";
+        g.strokeRect(p.x, p.y, p.w, p.h);
+        if (bad) {
+          const tw = g.measureText(p.name).width + 8;
+          g.fillStyle = "#dc2626";
+          g.fillRect(p.x, p.y - fs - 4, tw, fs + 4);
+          g.fillStyle = "#fff";
+          g.fillText(p.name, p.x + 4, p.y);
+        }
+      });
+      resolve(c);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
