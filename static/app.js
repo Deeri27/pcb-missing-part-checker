@@ -291,3 +291,34 @@ function drawResult(file, data) {
     img.src = URL.createObjectURL(file);
   });
 }
+// ===== Restore the saved reference when the page loads =====
+async function restoreReference() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    if (!s.has_reference) return;
+
+    const blob = await (await fetch("/api/reference-image?t=" + Date.now())).blob();
+    refFileObj = new File([blob], "reference.png", { type: blob.type });
+
+    const img = new Image();
+    img.onload = () => {
+      refImage = img;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      parts = s.parts;
+      pending = null;
+      nameForm.hidden = true;
+      editor.hidden = false;
+      dropText.textContent = "Saved reference loaded (click to choose a different photo)";
+      render();
+      updateList();
+      saveMsg.className = "ok";
+      saveMsg.textContent = "Saved reference loaded: " + parts.length + " parts.";
+      unlockChecking(canvas.width, canvas.height);
+    };
+    img.src = URL.createObjectURL(blob);
+  } catch (err) {
+    console.log("No saved reference yet", err);
+  }
+}
+restoreReference();

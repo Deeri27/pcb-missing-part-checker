@@ -1,11 +1,27 @@
 import json
+from pathlib import Path
+
 import cv2
 import numpy as np
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_file
+
 from checker import check_board
 
 app = Flask(__name__)
+
+DATA = Path("data")
+DATA.mkdir(exist_ok=True)
+REF_IMG = DATA / "reference.png"
+REF_PARTS = DATA / "parts.json"
+
 STATE = {"ref": None, "parts": []}
+
+
+def load_reference():
+    """Load the saved reference from disk, if there is one."""
+    if REF_IMG.exists() and REF_PARTS.exists():
+        STATE["ref"] = cv2.imread(str(REF_IMG))
+        STATE["parts"] = json.loads(REF_PARTS.read_text())
 
 
 def read_image(file_storage):
@@ -13,16 +29,38 @@ def read_image(file_storage):
     return cv2.imdecode(data, cv2.IMREAD_COLOR)
 
 
+load_reference()
+
+
 @app.get("/")
 def index():
     return render_template("index.html")
 
 
+@app.get("/api/state")
+def state():
+    if STATE["ref"] is None:
+        return jsonify(has_reference=False)
+    h, w = STATE["ref"].shape[:2]
+    return jsonify(has_reference=True, width=w, height=h, parts=STATE["parts"])
+
+
+@app.get("/api/reference-image")
+def reference_image():
+    if not REF_IMG.exists():
+        return "", 404
+    return send_file(REF_IMG)
+
+
 @app.post("/api/reference")
 def set_reference():
-    STATE["ref"] = read_image(request.files["image"])
-    STATE["parts"] = json.loads(request.form["parts"])
-    return jsonify(ok=True, count=len(STATE["parts"]))
+    img = read_image(request.files["image"])
+    parts = json.loads(request.form["parts"])
+    cv2.imwrite(str(REF_IMG), img)
+    REF_PARTS.write_text(json.dumps(parts))
+    STATE["ref"] = img
+    STATE["parts"] = parts
+    return jsonify(ok=True, count=len(parts))
 
 
 @app.post("/api/check")

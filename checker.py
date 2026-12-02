@@ -46,7 +46,7 @@ def part_score(ref_gray, test_gray, box, pad=12):
     return float(res.max())
 
 
-def check_board(ref_bgr, test_bgr, parts, threshold=0.6):
+def check_board(ref_bgr, test_bgr, parts, threshold=0.85):
     """parts: [{"name": str, "x": int, "y": int, "w": int, "h": int}, ...]"""
     ref = preprocess(ref_bgr)
     test = align_to_reference(ref, preprocess(test_bgr))
