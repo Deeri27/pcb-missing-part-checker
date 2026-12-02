@@ -1,8 +1,46 @@
 <!DOCTYPE html>
-<html>
-  <head><title>PCB Checker</title></head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Missing Part Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
     <h1>PCB Missing Part Checker</h1>
-    <p>Server is running.</p>
-  </body>
+    <p>Show it one good board, then check new photos.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="num">1</span> Reference board</h2>
+
+      <label class="drop" id="refDrop">
+        <input type="file" id="refFile" accept="image/*" hidden>
+        <span id="dropText">Click to choose a photo of a good board</span>
+      </label>
+
+      <div id="editor" hidden>
+        <p class="hint">Drag a box around each part, then type its name.</p>
+        <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
+
+        <form id="nameForm" hidden>
+          <input id="nameInput" placeholder="Part name, e.g. R1" autocomplete="off">
+          <button type="submit">Add part</button>
+          <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+        </form>
+
+        <ul id="partList"></ul>
+
+        <div class="actions">
+          <button id="saveBtn" disabled>Save reference</button>
+          <span id="saveMsg"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
 </html>
