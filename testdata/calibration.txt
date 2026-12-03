@@ -1,0 +1,17 @@
+﻿missing_c1.jpg       U1=1.0  U2=1.0  L2=1.0  D1=1.0  L1=1.0  XTAL=1.0  C1=0.433*  SCREW=1.0
+missing_d1.jpg       U1=1.0  U2=1.0  L2=1.0  D1=0.694*  L1=1.0  XTAL=1.0  C1=1.0  SCREW=0.999
+missing_l1.jpg       U1=1.0  U2=1.0  L2=1.0  D1=1.0  L1=0.28*  XTAL=1.0  C1=1.0  SCREW=1.0
+missing_l2.jpg       U1=1.0  U2=0.998  L2=0.224*  D1=1.0  L1=1.0  XTAL=1.0  C1=1.0  SCREW=1.0
+missing_screw.jpg    U1=1.0  U2=1.0  L2=1.0  D1=0.999  L1=1.0  XTAL=1.0  C1=1.0  SCREW=0.506*
+missing_u1.jpg       U1=0.199*  U2=1.0  L2=1.0  D1=1.0  L1=1.0  XTAL=1.0  C1=1.0  SCREW=1.0
+missing_u2.jpg       U1=1.0  U2=0.111*  L2=0.999  D1=1.0  L1=1.0  XTAL=1.0  C1=1.0  SCREW=0.992
+missing_xtal.jpg     U1=1.0  U2=1.0  L2=1.0  D1=1.0  L1=1.0  XTAL=0.255*  C1=1.0  SCREW=1.0
+ok_bright.jpg        U1=0.997  U2=0.999  L2=0.999  D1=0.999  L1=0.999  XTAL=0.995  C1=0.999  SCREW=0.998
+ok_dark.jpg          U1=0.986  U2=0.985  L2=0.991  D1=0.994  L1=0.971  XTAL=0.998  C1=0.997  SCREW=0.994
+ok_noisy.jpg         U1=0.996  U2=0.998  L2=0.998  D1=0.998  L1=0.996  XTAL=0.999  C1=0.999  SCREW=0.998
+ok_shifted.jpg       U1=0.979  U2=0.995  L2=0.993  D1=0.996  L1=0.993  XTAL=0.995  C1=0.998  SCREW=0.986
+
+* = part was removed in that photo
+Lowest score of a PRESENT part : 0.971
+Highest score of a MISSING part: 0.694
+Threshold halfway between them : 0.83
