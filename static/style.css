@@ -103,4 +103,7 @@ button.secondary { background: #e8ecf4; color: var(--text); }
 }
 [hidden] { display: none !important; }
 
+.banner.ok { font-size: 1.5rem; padding: 18px 16px; }
+.banner.bad { font-size: 1.25rem; }
+
 canvas { width: 100%; }

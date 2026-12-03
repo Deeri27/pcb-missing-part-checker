@@ -232,15 +232,15 @@ async function checkOne(file) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Check failed");
 
+        const total = data.results.length;
     if (data.status === "OK") {
       banner.className = "banner ok";
-      banner.textContent = "OK: all parts present";
+      banner.textContent = "OK \u2713  All " + total + " parts present";
     } else {
       banner.className = "banner bad";
-      banner.textContent = data.missing.length + " missing";
+      banner.textContent = data.missing.length + " of " + total + " parts missing";
     }
-
-    card.appendChild(await drawResult(file, data));
+        card.appendChild(await drawResultOnPhoto(file, data));
 
     if (data.missing.length) {
       const ul = document.createElement("ul");
@@ -322,3 +322,74 @@ async function restoreReference() {
   }
 }
 restoreReference();
+// ===== Rotate the reference photo 90 degrees clockwise =====
+document.getElementById("rotateBtn").addEventListener("click", () => {
+  if (!refImage) return;
+
+  const tmp = document.createElement("canvas");
+  tmp.width = refImage.naturalHeight;    // width and height swap
+  tmp.height = refImage.naturalWidth;
+  const g = tmp.getContext("2d");
+  g.translate(tmp.width, 0);
+  g.rotate(Math.PI / 2);
+  g.drawImage(refImage, 0, 0);
+
+  tmp.toBlob(blob => {
+    refFileObj = new File([blob], "reference.png", { type: "image/png" });
+    const img = new Image();
+    img.onload = () => {
+      refImage = img;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      parts = [];            // old boxes no longer fit the rotated photo
+      pending = null;
+      nameForm.hidden = true;
+      render();
+      updateList();
+      lockChecking();
+    };
+    img.src = URL.createObjectURL(blob);
+  }, "image/png");
+});
+// ===== Draw results on the photo as it was uploaded =====
+function drawResultOnPhoto(file, data) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = refW;
+      c.height = refH;
+      const g = c.getContext("2d");
+      g.drawImage(img, 0, 0, refW, refH);
+
+      const lw = Math.max(2, refW / 400);
+      const fs = Math.max(14, refW / 60);
+      g.font = "bold " + fs + "px Segoe UI, sans-serif";
+      g.textBaseline = "bottom";
+
+      data.results.forEach(p => {
+        // corners of the part on THIS photo (turned/mirrored back by the server)
+        const q = p.quad || [[p.x, p.y], [p.x + p.w, p.y], [p.x + p.w, p.y + p.h], [p.x, p.y + p.h]];
+        g.beginPath();
+        g.moveTo(q[0][0], q[0][1]);
+        for (let i = 1; i < q.length; i++) g.lineTo(q[i][0], q[i][1]);
+        g.closePath();
+        g.lineWidth = p.missing ? lw * 2 : lw / 2;
+        g.strokeStyle = p.missing ? "#dc2626" : "rgba(34,197,94,0.6)";
+        g.stroke();
+
+        if (p.missing) {
+          const x0 = Math.min(...q.map(pt => pt[0]));
+          const y0 = Math.max(Math.min(...q.map(pt => pt[1])), fs + 4);
+          const tw = g.measureText(p.name).width + 8;
+          g.fillStyle = "#dc2626";
+          g.fillRect(x0, y0 - fs - 4, tw, fs + 4);
+          g.fillStyle = "#fff";
+          g.fillText(p.name, x0 + 4, y0);
+        }
+      });
+      resolve(c);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
