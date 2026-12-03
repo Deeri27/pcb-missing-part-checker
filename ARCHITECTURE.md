@@ -6,7 +6,9 @@ A small web app that runs entirely on one laptop. The browser shows the page and
 
 ## Diagram
 
-[ARCHIFY DIAGRAM GOES HERE: export or screenshot saved as `docs/architecture.png`]
+![Architecture diagram](docs/architecture.png)
+
+**How this diagram was made:** I installed Archify through an AI agent, and its `doctor` health check passed. Its `finalize` step then failed every time on my Windows laptop with the error `finalize-receipt-changed-during-inspection`, including after I pointed its output folder to a temporary folder outside the project. I could not find the cause in the time available. I therefore drew this diagram separately with Python (matplotlib), from the same component list as the text flow below.
 
 Text version of the same flow:
 
