@@ -527,7 +527,7 @@ button:disabled {
 
 .nav-links {
     display: flex;
-    gap: 28px;
+    gap: 80px;
 }
 
 .nav-links a {
