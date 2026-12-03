@@ -106,4 +106,608 @@ button.secondary { background: #e8ecf4; color: var(--text); }
 .banner.ok { font-size: 1.5rem; padding: 18px 16px; }
 .banner.bad { font-size: 1.25rem; }
 
+/* SPLASH SCREEN */
+
+#splashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #091522;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 0.7s ease,
+                visibility 0.7s ease;
+}
+
+#splashScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.splash-logo {
+    text-align: center;
+    animation: logoAppear 1s ease;
+}
+
+.logo-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #153d37;
+    border: 1px solid #45ddb0;
+    border-radius: 22px;
+
+    color: #45ddb0;
+    font-size: 24px;
+    font-weight: bold;
+
+    box-shadow: 0 0 35px #45ddb033;
+}
+
+.splash-logo h1 {
+    color: #45ddb0;
+    letter-spacing: 4px;
+    font-size: 27px;
+}
+
+.splash-logo p {
+    color: #91a4b9;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 9px;
+}
+
+.loader {
+    width: 45px;
+    height: 3px;
+    background: #45ddb0;
+    margin: 30px auto 0;
+    border-radius: 10px;
+    animation: loading 1s infinite ease-in-out;
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loading {
+    0%, 100% {
+        transform: scaleX(0.4);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+
 canvas { width: 100%; }
+
+
+/* ======================================
+   PCB VISION - ARCTIC BLUE REDESIGN
+====================================== */
+
+:root {
+    --bg: #edf3fa;
+    --card: #ffffff;
+    --text: #172b45;
+    --muted: #64748b;
+    --accent: #1769aa;
+    --ok: #168653;
+    --bad: #dc3545;
+    --border: #d7e3ef;
+
+    --navy: #123e70;
+    --blue-light: #e8f3fc;
+    --cyan: #168aad;
+}
+
+/* MAIN BACKGROUND */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #10365f, #07558a);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(18, 62, 112, 0.16);
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #d9eafa;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+main {
+    max-width: 1150px;
+    padding: 28px 20px;
+}
+
+/* DASHBOARD CARDS */
+
+.card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(25, 60, 100, 0.07);
+    transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 9px 28px rgba(25, 60, 100, 0.12);
+}
+
+.card h2 {
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* STEP NUMBER */
+
+.num {
+    background: var(--navy);
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+}
+
+/* UPLOAD AREA */
+
+.drop {
+    background: #f5faff;
+    border: 2px dashed #9bbbd8;
+    color: var(--navy);
+    border-radius: 13px;
+    padding: 35px 25px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.drop:hover,
+.drop.over {
+    background: #e6f3ff;
+    border-color: var(--cyan);
+    color: #07558a;
+}
+
+/* HINT TEXT */
+
+.hint,
+.locked {
+    color: var(--muted);
+}
+
+/* CANVAS AREA */
+
+.canvas-wrap {
+    background: #eaf1f8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+canvas {
+    border-radius: 6px;
+}
+
+/* INPUT */
+
+#nameInput {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #cbd9e8;
+    border-radius: 9px;
+}
+
+#nameInput:focus {
+    outline: 2px solid var(--cyan);
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(120deg, #1769aa, #087da5);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 9px;
+    padding: 11px 20px;
+    box-shadow: 0 3px 8px rgba(23, 105, 170, 0.15);
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+button.secondary {
+    background: #e6eff8;
+    color: var(--navy);
+    border: 1px solid #cfdeed;
+    box-shadow: none;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #d7e9f8;
+}
+
+button:disabled {
+    background: #b8c9da;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* COMPONENT LABELS */
+
+#partList li {
+    background: #e9f3fc;
+    color: #174d80;
+    border: 1px solid #c6dced;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+#partList li button {
+    background: transparent;
+    color: #174d80;
+    box-shadow: none;
+}
+
+/* SAVE MESSAGE */
+
+#saveMsg.ok {
+    color: #168653;
+    font-weight: 600;
+}
+
+#saveMsg.err {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* LOCKED MESSAGE */
+
+.locked {
+    background: #f5f9fd;
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 9px;
+}
+
+/* INSPECTION RESULTS */
+
+.result {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(25, 60, 100, 0.06);
+}
+
+.result .name {
+    background: #eaf3fb;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.banner.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.banner.bad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.banner.wait {
+    background: #e5efff;
+    color: #1e40af;
+}
+
+.missing-list li {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* SPLASH SCREEN - ARCTIC BLUE */
+
+#splashScreen {
+    background: linear-gradient(135deg, #092d50, #07558a);
+}
+
+.splash-logo h1 {
+    color: #ffffff;
+}
+
+.splash-logo p {
+    color: #d6e8f8;
+}
+
+.loader {
+    background: #69d5f0;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    main {
+        padding: 18px 12px;
+    }
+
+    .drop {
+        padding: 25px 15px;
+    }
+}
+
+/* =================================
+   PCB VISION PROFESSIONAL DASHBOARD
+================================= */
+
+.navbar {
+    background: #ffffff;
+    min-height: 78px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #dce6f0;
+    box-shadow: 0 3px 12px rgba(20, 50, 90, 0.05);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    background: #123e70;
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.nav-brand h2 {
+    color: #123e70;
+    font-size: 19px;
+    margin: 0;
+}
+
+.nav-brand span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #405570;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #1769aa;
+}
+
+.system-status {
+    color: #168653;
+    background: #e9f8ef;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.welcome-section {
+    margin: 15px 0 25px;
+}
+
+.eyebrow,
+.section-label {
+    color: #168aad;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+    color: #123e70;
+    font-size: 29px;
+    margin: 7px 0;
+}
+
+.welcome-section p:last-child {
+    color: #64748b;
+    margin: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #dce6f0;
+    border-radius: 13px;
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 12px rgba(20, 50, 90, 0.04);
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0 0 7px;
+}
+
+.stat-card h2 {
+    color: #123e70;
+    font-size: 27px;
+    margin: 0;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.stat-icon.blue {
+    background: #e6f0fc;
+    color: #1769aa;
+}
+
+.stat-icon.cyan {
+    background: #e0f6fa;
+    color: #168aad;
+}
+
+.stat-icon.green {
+    background: #e3f7eb;
+    color: #168653;
+}
+
+.stat-icon.red {
+    background: #fdeaea;
+    color: #dc3545;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 5px 0;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.section-icon {
+    background: #eaf3fb;
+    color: #1769aa;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 800;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dashboard-footer p {
+    font-weight: 700;
+    color: #123e70;
+}
+
+@media (max-width: 850px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .system-status {
+        font-size: 11px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+}

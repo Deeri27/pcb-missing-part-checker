@@ -17,6 +17,17 @@ let parts = [];          // {name, x, y, w, h} in photo pixels
 let drawing = null;      // box being dragged
 let pending = null;      // box drawn, waiting for a name
 
+// Dashboard statistics
+let inspectedCount = 0;
+let passedCount = 0;
+let missingCount = 0;
+
+function updateDashboardStats() {
+    document.getElementById("statComponents").textContent = parts.length;
+    document.getElementById("statInspected").textContent = inspectedCount;
+    document.getElementById("statPassed").textContent = passedCount;
+    document.getElementById("statMissing").textContent = missingCount;
+}
 // ---- load the reference photo ----
 function loadReference(file) {
   if (!file || !file.type.startsWith("image/")) return;
@@ -138,6 +149,7 @@ function render() {
 
 // ---- the list of named parts ----
 function updateList() {
+  updateDashboardStats();
   partList.innerHTML = "";
   parts.forEach((p, i) => {
     const li = document.createElement("li");
@@ -231,6 +243,16 @@ async function checkOne(file) {
     const res = await fetch("/api/check", { method: "POST", body: form });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Check failed");
+    // Update dashboard statistics after a successful inspection
+inspectedCount++;
+
+if (data.status === "OK") {
+    passedCount++;
+}
+
+missingCount += data.missing.length;
+
+updateDashboardStats();
 
         const total = data.results.length;
     if (data.status === "OK") {
@@ -306,6 +328,7 @@ async function restoreReference() {
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
       parts = s.parts;
+      updateDashboardStats();
       pending = null;
       nameForm.hidden = true;
       editor.hidden = false;
@@ -393,3 +416,16 @@ function drawResultOnPhoto(file, data) {
     img.src = URL.createObjectURL(file);
   });
 }
+// Splash screen
+window.addEventListener("load", function () {
+
+    setTimeout(function () {
+
+        const splash =
+            document.getElementById("splashScreen");
+
+        splash.classList.add("hide");
+
+    }, 3000);
+
+});

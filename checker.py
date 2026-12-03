@@ -86,7 +86,7 @@ def part_score(ref_gray, test_gray, box, pad=12):
     return float(res.max())
 
 
-def check_board_aligned(ref_bgr, test_bgr, parts, threshold=0.85):
+def check_board_aligned(ref_bgr, test_bgr, parts, threshold=0.78):
     """Returns (results, aligned_bgr).
     results: one dict per part with its score and a missing flag.
     aligned_bgr: the test photo warped into the reference's frame, so boxes
@@ -109,6 +109,6 @@ def check_board_aligned(ref_bgr, test_bgr, parts, threshold=0.85):
     return results, aligned_bgr
 
 
-def check_board(ref_bgr, test_bgr, parts, threshold=0.85):
+def check_board(ref_bgr, test_bgr, parts, threshold=0.78):
     """Same check, results only (used by the calibration scripts)."""
     return check_board_aligned(ref_bgr, test_bgr, parts, threshold)[0]

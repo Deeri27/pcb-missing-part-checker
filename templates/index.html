@@ -1,59 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PCB Missing Part Checker</title>
-  <link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PCB Vision | Smart Inspection</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-  <header>
-    <h1>PCB Missing Part Checker</h1>
-    <p>Show it one good board, then check new photos.</p>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2><span class="num">1</span> Reference board</h2>
-
-      <label class="drop" id="refDrop">
-        <input type="file" id="refFile" accept="image/*" hidden>
-        <span id="dropText">Click to choose a photo of a good board</span>
-      </label>
-
-      <div id="editor" hidden>
-        <p class="hint">Drag a box around each part, then type its name.</p>
-        <button type="button" id="rotateBtn" class="secondary">Rotate 90°</button
-        <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
-
-        <form id="nameForm" hidden>
-          <input id="nameInput" placeholder="Part name, e.g. R1" autocomplete="off">
-          <button type="submit">Add part</button>
-          <button type="button" id="cancelBtn" class="secondary">Cancel</button>
-        </form>
-
-        <ul id="partList"></ul>
-
-        <div class="actions">
-          <button id="saveBtn" disabled>Save reference</button>
-          <span id="saveMsg"></span>
+    <!-- Splash Screen -->
+    <div id="splashScreen">
+        <div class="splash-logo">
+            <div class="logo-icon">PCB</div>
+            <h1>PCB VISION</h1>
+            <p>SMART COMPONENT INSPECTION</p>
+            <div class="loader"></div>
         </div>
-      </div>
-    </section>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">PCB</div>
+            <div>
+                <h2>PCB VISION</h2>
+                <span>Smart Component Inspection</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#referenceSection">Reference</a>
+            <a href="#checkCard">Inspection</a>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            System Ready
+        </div>
+    </nav>
+
+    <main id="dashboard">
+
+        <!-- Dashboard Heading -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">PCB INSPECTION SYSTEM</p>
+                <h1>Inspection Dashboard</h1>
+                <p>Monitor and inspect PCB components with precision.</p>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▦</div>
+                <div>
+                    <p>Reference Components</p>
+                    <h2 id="statComponents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon cyan">▣</div>
+                <div>
+                    <p>Boards Inspected</p>
+                    <h2 id="statInspected">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Boards Passed</p>
+                    <h2 id="statPassed">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <div>
+                    <p>Missing Components</p>
+                    <h2 id="statMissing">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Reference Board -->
+        <section class="card" id="referenceSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">STEP 01</span>
+                    <h2>Reference Board</h2>
+                    <p>Upload a good PCB image and mark its components.</p>
+                </div>
+                <span class="section-icon">01</span>
+            </div>
+
+            <label class="drop" id="refDrop">
+                <input type="file" id="refFile" accept="image/*" hidden>
+                <span id="dropText">
+                    Click to choose a photo of a good board
+                </span>
+            </label>
+
+            <div id="editor" hidden>
+
+                <p class="hint">
+                    Drag a box around each part, then type its name.
+                </p>
+
+                <button type="button" id="rotateBtn" class="secondary">
+                    Rotate 90°
+                </button>
+
+                <div class="canvas-wrap">
+                    <canvas id="canvas"></canvas>
+                </div>
+
+                <form id="nameForm" hidden>
+                    <input
+                        id="nameInput"
+                        placeholder="Part name, e.g. R1"
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">Add Part</button>
+
+                    <button type="button" id="cancelBtn" class="secondary">
+                        Cancel
+                    </button>
+                </form>
+
+                <ul id="partList"></ul>
+
+                <div class="actions">
+                    <button id="saveBtn" disabled>
+                        Save Reference
+                    </button>
+
+                    <span id="saveMsg"></span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Inspection Section -->
         <section class="card" id="checkCard">
-      <h2><span class="num">2</span> Check boards</h2>
-      <p class="locked" id="lockMsg">Save a reference board first.</p>
 
-      <div id="checkArea" hidden>
-        <label class="drop" id="testDrop">
-          <input type="file" id="testFiles" accept="image/*" multiple hidden>
-          <span>Click to choose up to 3 photos to check</span>
-        </label>
-        <div id="results"></div>
-      </div>
-    </section>
-  </main>
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">STEP 02</span>
+                    <h2>Board Inspection</h2>
+                    <p>Upload new PCB images to identify missing components.</p>
+                </div>
+                <span class="section-icon">02</span>
+            </div>
 
-  <script src="/static/app.js"></script>
+            <p class="locked" id="lockMsg">
+                Save a reference board first.
+            </p>
+
+            <div id="checkArea" hidden>
+
+                <label class="drop" id="testDrop">
+                    <input
+                        type="file"
+                        id="testFiles"
+                        accept="image/*"
+                        multiple
+                        hidden
+                    >
+                    <span>
+                        Click to choose up to 3 photos to check
+                    </span>
+                </label>
+
+                <div id="results"></div>
+
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>PCB VISION | Smart Component Inspection</p>
+            <span>Industrial Visual Inspection System</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+
 </body>
 </html>
