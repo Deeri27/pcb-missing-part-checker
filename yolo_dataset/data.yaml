@@ -1,0 +1,18 @@
+
+path: C:/Users/Dsbs/pcb-checker/yolo_dataset
+
+train: images/train
+val: images/val
+
+nc: 8
+
+names:
+  0: C2
+  1: I2
+  2: IC
+  3: W1
+  4: XTAL
+  5: capacitor
+  6: push_button
+  7: screw
+
